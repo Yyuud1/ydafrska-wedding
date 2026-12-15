@@ -16,12 +16,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0a0a0a">
-  <meta name="description" content="Dengan penuh syukur, kami mengundang Anda untuk hadir di hari pernikahan Yuda &amp; Friska.">
+  <meta name="description" content="Dengan penuh syukur, kami mengundang Anda untuk hadir di hari pernikahan Friska &amp; Yuda.">
   <title>ydafrska-wedding</title>
 
   <!-- Preview saat link dibagikan (WhatsApp, Instagram, Facebook, Telegram) -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Undangan Pernikahan Yuda &amp; Friska">
+  <meta property="og:title" content="Undangan Pernikahan Friska &amp; Yuda">
   <meta property="og:description" content="Dengan penuh syukur, kami mengundang Anda untuk hadir di hari bahagia kami.">
   <meta name="twitter:card" content="summary_large_image">
   <!--
@@ -37,7 +37,7 @@
 
   <!--
     ================================================================
-    WEDDING WEBSITE — YUDA & FRISKA
+    WEDDING WEBSITE — FRISKA & YUDA
     ================================================================
     DATA FOTO "img":
 
@@ -521,7 +521,7 @@
     .intro__visual { position: relative; z-index: 1; grid-column: 7 / 13; padding: 0 2vw 2vw 0; }
     .intro__visual::before { content: ""; position: absolute; z-index: -1; inset: 7% 0 0 7%; border: 1px solid rgba(10,10,10,.5); }
     .intro__frame { aspect-ratio: 5 / 6; overflow: hidden; position: relative; background: #d9d9d9; }
-    .intro__frame::after { content: "Y  —  F"; position: absolute; top: 18px; right: 18px; padding: 9px 12px; border: 1px solid rgba(255,255,255,.5); color: #fff; font-family: var(--serif); font-size: .85rem; letter-spacing: .15em; }
+    .intro__frame::after { content: "F  —  Y"; position: absolute; top: 18px; right: 18px; padding: 9px 12px; border: 1px solid rgba(255,255,255,.5); color: #fff; font-family: var(--serif); font-size: .85rem; letter-spacing: .15em; }
     .intro__frame img { transition: transform .8s var(--ease); }
     .intro__frame:hover img { transform: scale(1.045); }
     .intro__caption { display: flex; justify-content: space-between; margin-top: 12px; font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; }
@@ -1611,30 +1611,6 @@
       .pl-polaroids { height: min(80vw, 560px); max-width: 560px; margin: 0 auto; width: 100%; }
     }
 
-    /* Catatan pembuka: halaman berhenti, 3 foto bergantian (parallax), teks ikut berganti */
-    .intro__text > p { max-width: 510px; font-size: clamp(1.15rem, 1.7vw, 1.55rem); line-height: 1.7; }
-    .intro__texts { display: grid; }
-    .intro__text { grid-area: 1 / 1; opacity: 0; transform: translateY(22px); transition: opacity .55s ease, transform .7s var(--ease); pointer-events: none; }
-    .intro__text.is-active { opacity: 1; transform: none; pointer-events: auto; }
-    .intro__dots { display: flex; gap: 8px; margin-top: 4vh; }
-    .intro__dots i { width: 22px; height: 2px; border-radius: 2px; background: currentColor; opacity: .2; transition: width .4s var(--ease), opacity .4s; }
-    .intro__dots i.is-active { width: 46px; opacity: .85; }
-    .intro__shot { position: absolute; inset: 0; transition: none !important; }
-    .intro__shot + .intro__shot { clip-path: inset(100% 0 0 0); }
-    .intro__frame:hover .intro__shot { transform: none; }
-    .intro.has-pin { overflow: clip; }
-    .intro-pin.is-live { height: 300svh; }
-    .intro-pin.is-live .intro-pin__stage { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; }
-    .intro-pin.is-live .intro__body { width: 100%; margin-top: 0; }
-    .intro-pin.is-live .intro__visual { width: min(100%, 60svh); justify-self: end; }
-    @media (max-width: 900px) {
-      .intro__text > p { font-size: 1.05rem; }
-      .intro-pin.is-live .intro-pin__stage { padding: 72px 0 18px; }
-      .intro-pin.is-live .intro__body { gap: 3.5vh; }
-      .intro-pin.is-live .intro__visual { width: min(92%, 38svh); margin: 0 auto 0 0; padding: 0 12px 12px 0; }
-      .intro__dots { margin-top: 2.4vh; }
-    }
-
     /* Notifikasi SweetAlert2: pil kecil di tengah atas */
     .swal2-container.swal2-top { z-index: 1300; padding: 20px 16px 0 !important; }
     .swal2-popup.swal2-toast {
@@ -1666,17 +1642,17 @@
     <div class="opening__halo" aria-hidden="true"></div>
     <span class="opening__counter eyebrow">INVITATION</span>
     <div class="opening__inner">
-      <span class="opening__monogram" aria-hidden="true">Y&amp;F</span>
+      <span class="opening__monogram" aria-hidden="true">F&amp;Y</span>
       <p class="opening__kicker eyebrow">The wedding celebration of</p>
       <p class="opening__guest">Kepada Yth. <strong id="guestName">Tamu Undangan</strong></p>
-      <h1 class="opening__names"><span>Yuda</span><span>&amp; Friska</span></h1>
+      <h1 class="opening__names"><span>Friska</span><span>&amp; Yuda</span></h1>
       <button class="opening__button interactive" id="openInvitation" type="button">Buka Undangan <span aria-hidden="true">↗</span></button>
     </div>
     <span class="opening__credit eyebrow">made with <svg viewBox="0 0 24 24" aria-label="love" role="img"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2.1 0 3.8 1.1 5.6 3.2 1.8-2.1 3.5-3.2 5.6-3.2 3.7 0 5.5 3.9 4 7.3C19.5 16.4 12 21 12 21z"/></svg> by Yuda Anugrah</span>
   </section>
 
   <header class="site-header">
-    <a class="brand interactive" href="#home" aria-label="Ke halaman utama">Y&amp;F</a>
+    <a class="brand interactive" href="#home" aria-label="Ke halaman utama">F&amp;Y</a>
   </header>
 
   <button class="index-button interactive" id="menuButton" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="siteNav"><span class="index-button__lines" aria-hidden="true"><i></i><i></i></span></button>
@@ -1687,7 +1663,7 @@
   <button class="to-top interactive" id="toTop" type="button" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
 
   <nav class="site-nav" id="siteNav" aria-label="Navigasi utama">
-    <span class="site-nav__mono" aria-hidden="true">Y&amp;F</span>
+    <span class="site-nav__mono" aria-hidden="true">F&amp;Y</span>
     <a class="interactive" href="#story"><small>01</small><span>Our Story</span></a>
     <a class="interactive" href="#couple"><small>02</small><span>The Couple</span></a>
     <a class="interactive" href="#event"><small>03</small><span>The Day</span></a>
@@ -1698,7 +1674,7 @@
 
   <div class="nav-transition" id="navTransition" aria-hidden="true">
     <div class="nav-transition__inner">
-      <span class="nav-transition__index" id="navTransitionIndex">Yuda &amp; Friska · 01</span>
+      <span class="nav-transition__index" id="navTransitionIndex">Friska &amp; Yuda · 01</span>
       <strong class="nav-transition__label" id="navTransitionLabel">Home</strong>
       <span class="nav-transition__line" aria-hidden="true"></span>
     </div>
@@ -1709,18 +1685,18 @@
       <div class="hero__inner">
         <p class="hero__eyebrow eyebrow"><span>The wedding of</span><i></i><span>2027</span></p>
         <h2 class="hero__title">
-          <span class="hero__line hero__line--1"><b>Yuda</b></span>
-          <span class="hero__line hero__line--2"><em>&amp; Friska</em></span>
+          <span class="hero__line hero__line--1"><b>Friska</b></span>
+          <span class="hero__line hero__line--2"><em>&amp; Yuda</em></span>
         </h2>
       </div>
       <div class="hero-pl">
         <span class="hero-pl__line" aria-hidden="true"></span>
         <a class="hero-pl__rail hero-pl__rail--l interactive" href="#event">Save the date</a>
-        <span class="hero-pl__rail hero-pl__rail--r">© Yuda &amp; Friska · 2027</span>
+        <span class="hero-pl__rail hero-pl__rail--r">© Friska &amp; Yuda · 2027</span>
         <p class="hero-pl__meta">Muaro Jambi<i>|</i><span data-date="dots-pair">09 &amp; 11 · 04 · 2027</span></p>
         <h2 class="hero-pl__head">The Wedding of</h2>
-        <div class="hero-pl__name" aria-hidden="true"><span>yuda <em>&amp;</em></span> <span>friska</span></div>
-        <img class="hero__cut" id="heroCut" data-cut="img/palembang/hero-cut.png" data-cut-kind="couple" alt="Yuda dan Friska" decoding="async">
+        <div class="hero-pl__name" aria-hidden="true"><span>friska <em>&amp;</em></span> <span>yuda</span></div>
+        <img class="hero__cut" id="heroCut" data-cut="img/palembang/hero-cut.png" data-cut-kind="couple" alt="Friska dan Yuda" decoding="async">
         <div class="hero-pl__foot">
           <p>Dengan penuh syukur, kami mengundang Anda untuk hadir dan memberi doa restu di hari bahagia kami.</p>
           <a class="interactive" href="#event">Lihat acara →</a>
@@ -1728,7 +1704,7 @@
       </div>
       <div class="hero__fan" id="heroFan">
         <figure class="fan fan--l"><img src="img/yuda.jpg" alt="Yuda" decoding="async" data-fallback="YUDA"></figure>
-        <figure class="fan fan--c"><img src="img/hero.jpg" alt="Foto utama Yuda dan Friska" fetchpriority="high" decoding="async" data-fallback="YUDA + FRISKA"></figure>
+        <figure class="fan fan--c"><img src="img/hero.jpg" alt="Foto utama Friska dan Yuda" fetchpriority="high" decoding="async" data-fallback="FRISKA + YUDA"></figure>
         <figure class="fan fan--r"><img src="img/friska.jpg" alt="Friska" decoding="async" data-fallback="FRISKA"></figure>
       </div>
     </section>
@@ -1740,35 +1716,14 @@
           <h2 class="display">Dua cerita,<br>satu <em>tujuan.</em></h2>
         </div>
       </div>
-      <div class="intro-pin" id="introPin">
-        <div class="intro-pin__stage">
-          <div class="intro__body">
-            <div class="intro__lead" data-reveal="left">
-              <div class="intro__texts">
-                <div class="intro__text is-active">
-                  <p>Tidak ada pertemuan yang benar-benar kebetulan. Di antara begitu banyak langkah, semesta mempertemukan kami pada satu titik—lalu perlahan mengajarkan arti pulang.</p>
-                  <span class="intro__side-note">The beginning of forever</span>
-                </div>
-                <div class="intro__text" aria-hidden="true">
-                  <p>Kami belajar saling memahami—tentang jarak, waktu, dan cara-cara sederhana untuk selalu kembali pada satu sama lain.</p>
-                  <span class="intro__side-note">Growing together</span>
-                </div>
-                <div class="intro__text" aria-hidden="true">
-                  <p>Kini kami siap melangkah bersama, membawa doa dan restu keluarga menuju babak yang paling kami nantikan.</p>
-                  <span class="intro__side-note">Ready for forever</span>
-                </div>
-              </div>
-              <div class="intro__dots" aria-hidden="true"><i class="is-active"></i><i></i><i></i></div>
-            </div>
-            <div class="intro__visual" data-reveal="right">
-              <figure class="intro__frame">
-                <img class="intro__shot" src="img/story-01.jpg" alt="Momen Yuda dan Friska" loading="lazy" decoding="async" data-fallback="OUR FIRST CHAPTER">
-                <img class="intro__shot" src="img/story-02.jpg" alt="Yuda dan Friska tumbuh bersama" loading="lazy" decoding="async" data-fallback="GROWING TOGETHER">
-                <img class="intro__shot" src="img/story-03.jpg" alt="Yuda dan Friska menuju hari bahagia" loading="lazy" decoding="async" data-fallback="READY FOR FOREVER">
-              </figure>
-              <div class="intro__caption"><span id="introLabel">Our archive</span><span id="introCount">01 / 03</span></div>
-            </div>
-          </div>
+      <div class="intro__body">
+        <div class="intro__lead" data-reveal="left">
+          <p>Tidak ada pertemuan yang benar-benar kebetulan. Di antara begitu banyak langkah, semesta mempertemukan kami pada satu titik—lalu perlahan mengajarkan arti pulang.</p>
+          <span class="intro__side-note">The beginning of forever</span>
+        </div>
+        <div class="intro__visual" data-reveal="right">
+          <figure class="intro__frame"><img src="img/story-01.jpg" alt="Momen Friska dan Yuda" loading="lazy" decoding="async" data-fallback="OUR FIRST CHAPTER"></figure>
+          <div class="intro__caption"><span>Our archive</span><span>2027</span></div>
         </div>
       </div>
       <div class="intro__facts" data-reveal>
@@ -1794,7 +1749,7 @@
             <article class="story-step" data-step="0">
               <div class="story-step__year">2024</div>
               <figure class="story-step__photo">
-                <div class="story-arch"><img src="img/story-01.jpg" alt="Awal pertemuan Yuda dan Friska" loading="lazy" decoding="async" data-fallback="THE BEGINNING"></div>
+                <div class="story-arch"><img src="img/story-01.jpg" alt="Awal pertemuan Friska dan Yuda" loading="lazy" decoding="async" data-fallback="THE BEGINNING"></div>
               </figure>
               <div class="story-step__copy">
                 <h3>Our <em>Story</em></h3>
@@ -1806,7 +1761,7 @@
             <article class="story-step" data-step="1">
               <div class="story-step__year">2025</div>
               <figure class="story-step__photo">
-                <div class="story-arch"><img src="img/story-02.jpg" alt="Perjalanan cinta Yuda dan Friska" loading="lazy" decoding="async" data-fallback="THE JOURNEY"></div>
+                <div class="story-arch"><img src="img/story-02.jpg" alt="Perjalanan cinta Friska dan Yuda" loading="lazy" decoding="async" data-fallback="THE JOURNEY"></div>
               </figure>
               <div class="story-step__copy">
                 <h3>The <em>Journey</em></h3>
@@ -1823,14 +1778,14 @@
               <div class="story-step__copy">
                 <h3>One <em>Promise</em></h3>
                 <p>Dengan keyakinan dan restu keluarga, kami memilih untuk melanjutkan perjalanan ini sebagai satu rumah, satu cerita.</p>
-                <span class="story-step__meta">Yuda &amp; Friska · 2026</span>
+                <span class="story-step__meta">Friska &amp; Yuda · 2026</span>
               </div>
             </article>
 
             <article class="story-step" data-step="3">
               <div class="story-step__year">2027</div>
               <figure class="story-step__photo">
-                <div class="story-arch"><img src="img/hero.jpg" alt="Yuda dan Friska menuju hari pernikahan" loading="lazy" decoding="async" data-fallback="THE WEDDING"></div>
+                <div class="story-arch"><img src="img/hero.jpg" alt="Friska dan Yuda menuju hari pernikahan" loading="lazy" decoding="async" data-fallback="THE WEDDING"></div>
               </figure>
               <div class="story-step__copy">
                 <h3>And now,<br><em>forever begins.</em></h3>
@@ -1846,7 +1801,7 @@
           <article class="pl-card pl-story__card" data-reveal>
             <figure class="pl-story__visual">
               <span class="pl-circle" aria-hidden="true"></span>
-              <img class="pl-cut" data-cut="img/palembang/story-cut.png" data-cut-kind="couple" alt="Yuda dan Friska" loading="lazy" decoding="async">
+              <img class="pl-cut" data-cut="img/palembang/story-cut.png" data-cut-kind="couple" alt="Friska dan Yuda" loading="lazy" decoding="async">
             </figure>
             <div class="pl-story__body">
               <h2 class="pl-head"><em>Our</em>Story</h2>
@@ -1873,7 +1828,7 @@
     <section class="panel panel--paper year-scene" id="countdown" data-section>
       <div class="year-scene__year" aria-hidden="true">2027</div>
       <div class="year-scene__editorial">
-        <figure class="year-scene__center" data-reveal><img src="img/story-03.jpg" alt="Yuda dan Friska menuju hari pernikahan" loading="lazy" decoding="async" data-fallback="SAVE THE DATE"></figure>
+        <figure class="year-scene__center" data-reveal><img src="img/story-03.jpg" alt="Friska dan Yuda menuju hari pernikahan" loading="lazy" decoding="async" data-fallback="SAVE THE DATE"></figure>
         <div class="year-scene__label" data-reveal="right">
           <span class="eyebrow">Save the date</span>
           <h2 class="display">Menuju hari yang kami nantikan.</h2>
@@ -1890,42 +1845,42 @@
 
     <section class="panel panel--dark couple" id="couple" data-section>
       <article class="person">
-        <img src="img/yuda.jpg" alt="Yuda" loading="lazy" decoding="async" data-fallback="YUDA">
-        <div class="person__info" data-reveal="left">
-          <p class="person__role eyebrow">The groom</p>
-          <h2 class="display">Yuda</h2>
-          <p>Putra dari Bapak SADIKIN<br>dan Ibu LINDA FITRIANI</p>
-        </div>
-      </article>
-      <article class="person">
         <img src="img/friska.jpg" alt="Friska" loading="lazy" decoding="async" data-fallback="FRISKA">
-        <div class="person__info" data-reveal="right">
+        <div class="person__info" data-reveal="left">
           <p class="person__role eyebrow">The bride</p>
           <h2 class="display">Friska</h2>
           <p>Putri dari Bapak MUHYIDIN<br>dan Ibu SAONAH</p>
         </div>
       </article>
+      <article class="person">
+        <img src="img/yuda.jpg" alt="Yuda" loading="lazy" decoding="async" data-fallback="YUDA">
+        <div class="person__info" data-reveal="right">
+          <p class="person__role eyebrow">The groom</p>
+          <h2 class="display">Yuda</h2>
+          <p>Putra dari Bapak SADIKIN<br>dan Ibu LINDA FITRIANI</p>
+        </div>
+      </article>
       <div class="pl-only pl-couple pl-wrap">
         <article class="pl-card pl-person" data-reveal>
-          <div class="pl-person__visual">
-            <span class="pl-person__big" aria-hidden="true">The<br>Groom</span>
-            <img class="pl-cut" data-cut="img/palembang/yuda-cut.png" data-cut-kind="single" alt="Yuda" loading="lazy" decoding="async">
-          </div>
-          <div class="pl-person__body">
-            <span class="pl-num">01</span>
-            <h2 class="pl-head"><em>Yuda</em>Anugrah</h2>
-            <div class="pl-person__parents"><span>Putra dari</span><p>Bapak SADIKIN<br>dan Ibu LINDA FITRIANI</p></div>
-          </div>
-        </article>
-        <article class="pl-card pl-person pl-person--flip" data-reveal>
           <div class="pl-person__visual">
             <span class="pl-person__big" aria-hidden="true">The<br>Bride</span>
             <img class="pl-cut" data-cut="img/palembang/friska-cut.png" data-cut-kind="single" alt="Friska" loading="lazy" decoding="async">
           </div>
           <div class="pl-person__body">
-            <span class="pl-num">02</span>
+            <span class="pl-num">01</span>
             <h2 class="pl-head"><em>Friska</em>Dona</h2>
             <div class="pl-person__parents"><span>Putri dari</span><p>Bapak MUHYIDIN<br>dan Ibu SAONAH</p></div>
+          </div>
+        </article>
+        <article class="pl-card pl-person pl-person--flip" data-reveal>
+          <div class="pl-person__visual">
+            <span class="pl-person__big" aria-hidden="true">The<br>Groom</span>
+            <img class="pl-cut" data-cut="img/palembang/yuda-cut.png" data-cut-kind="single" alt="Yuda" loading="lazy" decoding="async">
+          </div>
+          <div class="pl-person__body">
+            <span class="pl-num">02</span>
+            <h2 class="pl-head"><em>Yuda</em>Anugrah</h2>
+            <div class="pl-person__parents"><span>Putra dari</span><p>Bapak SADIKIN<br>dan Ibu LINDA FITRIANI</p></div>
           </div>
         </article>
       </div>
@@ -1957,7 +1912,7 @@
       </div>
     </section>
 
-    <section class="gallery" id="gallery" data-section aria-label="Galeri foto Yuda dan Friska">
+    <section class="gallery" id="gallery" data-section aria-label="Galeri foto Friska dan Yuda">
       <div class="dg" id="galleryStage">
         <div class="dg__layer dg__back" aria-hidden="true"></div>
         <div class="dg__glass" aria-hidden="true"></div>
@@ -1976,8 +1931,8 @@
             <button class="pl-pill interactive" type="button" data-plb-open="0">Lihat semua foto <span aria-hidden="true">→</span></button>
           </div>
           <div class="pl-polaroids" data-reveal="right">
-            <figure class="pl-polaroid" data-plb><img src="img/gallery-01.jpg" alt="Galeri Yuda dan Friska 1" loading="lazy" decoding="async" data-fallback="MEMORY 01"></figure>
-            <figure class="pl-polaroid" data-plb><img src="img/gallery-02.jpg" alt="Galeri Yuda dan Friska 2" loading="lazy" decoding="async" data-fallback="MEMORY 02"></figure>
+            <figure class="pl-polaroid" data-plb><img src="img/gallery-01.jpg" alt="Galeri Friska dan Yuda 1" loading="lazy" decoding="async" data-fallback="MEMORY 01"></figure>
+            <figure class="pl-polaroid" data-plb><img src="img/gallery-02.jpg" alt="Galeri Friska dan Yuda 2" loading="lazy" decoding="async" data-fallback="MEMORY 02"></figure>
           </div>
         </div>
         <div class="pl-shots">
@@ -1988,10 +1943,10 @@
               <p class="pl-shot__sub">Prewedding</p>
             </div>
             <div class="pl-shot__grid">
-              <figure class="pl-ph" data-plb><img src="img/gallery-03.jpg" alt="Galeri Yuda dan Friska 3" loading="lazy" decoding="async" data-fallback="MEMORY 03"></figure>
-              <figure class="pl-ph" data-plb><img src="img/gallery-04.jpg" alt="Galeri Yuda dan Friska 4" loading="lazy" decoding="async" data-fallback="MEMORY 04"></figure>
-              <figure class="pl-ph" data-plb><img src="img/gallery-05.jpg" alt="Galeri Yuda dan Friska 5" loading="lazy" decoding="async" data-fallback="MEMORY 05"></figure>
-              <figure class="pl-ph" data-plb><img src="img/gallery-06.jpg" alt="Galeri Yuda dan Friska 6" loading="lazy" decoding="async" data-fallback="MEMORY 06"></figure>
+              <figure class="pl-ph" data-plb><img src="img/gallery-03.jpg" alt="Galeri Friska dan Yuda 3" loading="lazy" decoding="async" data-fallback="MEMORY 03"></figure>
+              <figure class="pl-ph" data-plb><img src="img/gallery-04.jpg" alt="Galeri Friska dan Yuda 4" loading="lazy" decoding="async" data-fallback="MEMORY 04"></figure>
+              <figure class="pl-ph" data-plb><img src="img/gallery-05.jpg" alt="Galeri Friska dan Yuda 5" loading="lazy" decoding="async" data-fallback="MEMORY 05"></figure>
+              <figure class="pl-ph" data-plb><img src="img/gallery-06.jpg" alt="Galeri Friska dan Yuda 6" loading="lazy" decoding="async" data-fallback="MEMORY 06"></figure>
             </div>
           </article>
           <article class="pl-card pl-shot pl-shot--flip" data-reveal>
@@ -2001,20 +1956,20 @@
               <p class="pl-shot__sub">Dua keluarga, satu cerita</p>
             </div>
             <div class="pl-shot__grid">
-              <figure class="pl-ph" data-plb><img src="img/gallery-07.jpg" alt="Galeri Yuda dan Friska 7" loading="lazy" decoding="async" data-fallback="MEMORY 07"></figure>
-              <figure class="pl-ph" data-plb><img src="img/gallery-08.jpg" alt="Galeri Yuda dan Friska 8" loading="lazy" decoding="async" data-fallback="MEMORY 08"></figure>
-              <figure class="pl-ph" data-plb><img src="img/gallery-09.jpg" alt="Galeri Yuda dan Friska 9" loading="lazy" decoding="async" data-fallback="MEMORY 09"></figure>
-              <figure class="pl-ph" data-plb><img src="img/gallery-10.jpg" alt="Galeri Yuda dan Friska 10" loading="lazy" decoding="async" data-fallback="MEMORY 10"></figure>
+              <figure class="pl-ph" data-plb><img src="img/gallery-07.jpg" alt="Galeri Friska dan Yuda 7" loading="lazy" decoding="async" data-fallback="MEMORY 07"></figure>
+              <figure class="pl-ph" data-plb><img src="img/gallery-08.jpg" alt="Galeri Friska dan Yuda 8" loading="lazy" decoding="async" data-fallback="MEMORY 08"></figure>
+              <figure class="pl-ph" data-plb><img src="img/gallery-09.jpg" alt="Galeri Friska dan Yuda 9" loading="lazy" decoding="async" data-fallback="MEMORY 09"></figure>
+              <figure class="pl-ph" data-plb><img src="img/gallery-10.jpg" alt="Galeri Friska dan Yuda 10" loading="lazy" decoding="async" data-fallback="MEMORY 10"></figure>
             </div>
           </article>
           <article class="pl-card pl-shot pl-shot--center" data-reveal>
-            <figure class="pl-ph" data-plb><img src="img/gallery-11.jpg" alt="Galeri Yuda dan Friska 11" loading="lazy" decoding="async" data-fallback="MEMORY 11"></figure>
+            <figure class="pl-ph" data-plb><img src="img/gallery-11.jpg" alt="Galeri Friska dan Yuda 11" loading="lazy" decoding="async" data-fallback="MEMORY 11"></figure>
             <div class="pl-shot__text">
               <span class="pl-num">03</span>
               <h3 class="pl-head"><em>Third</em>Chapter</h3>
               <p class="pl-shot__sub">Menuju hari bahagia</p>
             </div>
-            <figure class="pl-ph" data-plb><img src="img/gallery-12.jpg" alt="Galeri Yuda dan Friska 12" loading="lazy" decoding="async" data-fallback="MEMORY 12"></figure>
+            <figure class="pl-ph" data-plb><img src="img/gallery-12.jpg" alt="Galeri Friska dan Yuda 12" loading="lazy" decoding="async" data-fallback="MEMORY 12"></figure>
           </article>
         </div>
       </div>
@@ -2089,7 +2044,7 @@
         </article>
       </div>
 
-      <div class="gift__note"><span>Terima kasih atas tanda kasih Anda</span><span>Yuda &amp; Friska · 2027</span></div>
+      <div class="gift__note"><span>Terima kasih atas tanda kasih Anda</span><span>Friska &amp; Yuda · 2027</span></div>
     </section>
 
     <section class="panel panel--dark rsvp" id="rsvp" data-section>
@@ -2120,7 +2075,7 @@
 
     <footer class="panel panel--dark closing" data-section>
       <p class="closing__small eyebrow" data-reveal>Thank you for being part of our story</p>
-      <h2 class="closing__names display" data-reveal><span>Yuda</span><span>&amp; Friska</span></h2>
+      <h2 class="closing__names display" data-reveal><span>Friska</span><span>&amp; Yuda</span></h2>
       <div class="closing__foot"><span data-date="dots-pair">09 &amp; 11 · 04 · 2027</span><span>Made with love by Yuda Anugrah</span></div>
     </footer>
   </main>
@@ -2471,7 +2426,7 @@
 
       navTransitioning = true;
       navTransitionLabel.textContent = transitionLabels[target.id] || link.textContent.replace(/^\d+/, "").trim();
-      navTransitionIndex.textContent = `Yuda & Friska · ${String(index + 1).padStart(2, "0")}`;
+      navTransitionIndex.textContent = `Friska & Yuda · ${String(index + 1).padStart(2, "0")}`;
       navTransition.classList.add("is-active");
       navTransition.setAttribute("aria-hidden", "false");
       document.documentElement.classList.add("nav-sliding");
@@ -2716,7 +2671,7 @@
           card.className = "dg__card";
           card.dataset.label = `MEMORY ${String(i + 1).padStart(2, "0")}`;
           const img = document.createElement("img");
-          img.alt = `Galeri Yuda dan Friska ${i + 1}`;
+          img.alt = `Galeri Friska dan Yuda ${i + 1}`;
           img.draggable = false;
           img.decoding = "async";
           img.src = item.src;
@@ -3020,7 +2975,7 @@
       const it = front.items[i];
       const img = await loadImage(it.src);
       lbImg.src = img ? it.src : it.img.src;
-      lbImg.alt = `Galeri Yuda dan Friska ${i + 1}`;
+      lbImg.alt = `Galeri Friska dan Yuda ${i + 1}`;
       const r = targetRect(img); place(r); setCount();
       lb.classList.add("is-open"); lb.setAttribute("aria-hidden", "false"); document.body.classList.add("is-locked", "gallery-open");
       it.tile.style.visibility = "hidden";
@@ -3103,44 +3058,6 @@
       clearTimeout(showToast.timer);
       showToast.timer = setTimeout(() => toast.classList.remove("is-show"), 3400);
     }
-
-    // Catatan pembuka: halaman berhenti sejenak, 3 foto bergantian dengan parallax, teks ikut berganti
-    (() => {
-      const pin = $("#introPin");
-      if (!pin || !(CSS.supports("overflow", "clip") && CSS.supports("position", "sticky"))) return;
-      pin.classList.add("is-live");
-      pin.closest(".intro").classList.add("has-pin");
-      const shots = $$(".intro__shot", pin), texts = $$(".intro__text", pin), dots = $$(".intro__dots i", pin);
-      const count = $("#introCount");
-      const N = shots.length;
-      const clamp01 = v => Math.max(0, Math.min(1, v));
-      const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      let active = 0, queued = false;
-      function update() {
-        queued = false;
-        const rect = pin.getBoundingClientRect();
-        if (rect.bottom < -50 || rect.top > innerHeight + 50) return;
-        const p = clamp01(-rect.top / Math.max(1, pin.offsetHeight - innerHeight));
-        const seg = p * (N - 1);
-        const reveal = shots.map((_, i) => i === 0 ? 1 : ease(clamp01((seg - (i - 1) - .15) / .7)));
-        shots.forEach((img, i) => {
-          const own = reveal[i], next = reveal[i + 1] || 0;
-          img.style.transform = `translate3d(0, ${((1 - own) * 16 - next * 9).toFixed(2)}%, 0) scale(${(1.1 - own * .04).toFixed(3)})`;
-          if (i > 0) img.style.clipPath = `inset(${((1 - own) * 100).toFixed(2)}% 0 0 0)`;
-        });
-        const now = Math.max(0, reveal.filter(v => v > .5).length - 1);
-        if (now !== active) {
-          active = now;
-          texts.forEach((t, i) => { t.classList.toggle("is-active", i === now); t.setAttribute("aria-hidden", String(i !== now)); });
-          dots.forEach((d, i) => d.classList.toggle("is-active", i === now));
-          if (count) count.textContent = `${String(now + 1).padStart(2, "0")} / ${String(N).padStart(2, "0")}`;
-        }
-      }
-      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
-      addEventListener("scroll", queue, { passive: true });
-      addEventListener("resize", queue);
-      update();
-    })();
 
     // Tombol ganti tampilan: Formal ⇄ Palembang
     const modeButton = $("#modeButton");
@@ -3322,7 +3239,7 @@
     function renderWishes(wishes) {
       const list = $("#wishList");
       if (!wishes.length) {
-        setWishState("01", "Belum ada ucapan. Jadilah orang pertama yang meninggalkan doa baik untuk Yuda dan Friska.");
+        setWishState("01", "Belum ada ucapan. Jadilah orang pertama yang meninggalkan doa baik untuk Friska dan Yuda.");
         return;
       }
 
