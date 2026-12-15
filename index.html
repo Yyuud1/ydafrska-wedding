@@ -2199,7 +2199,10 @@
 
     // Mode tampilan: Formal (img/...) atau Palembang (img/palembang/...)
     const isPalembang = () => document.documentElement.dataset.mode === "palembang";
-    const modeSrc = base => isPalembang() ? base.replace(/^img\//, "img/palembang/") : base;
+    // Saklar foto: true = semua foto memakai dummy (foto asli diabaikan). Ganti ke false kalau foto sudah siap.
+    const USE_DUMMY_PHOTOS = true;
+    const modeSrc = base => USE_DUMMY_PHOTOS ? base.replace(/^img\//, "img/_dummy/")
+      : isPalembang() ? base.replace(/^img\//, "img/palembang/") : base;
 
     // Dummy foto otomatis. Saat file asli dimasukkan ke folder img, dummy menghilang.
     function makePlaceholder(label, index) {
@@ -2231,7 +2234,8 @@
         }
       };
       img.addEventListener("error", applyFallback);
-      if (isPalembang()) img.src = modeSrc(img.dataset.base);
+      if (USE_DUMMY_PHOTOS) applyFallback();
+      else if (isPalembang()) img.src = modeSrc(img.dataset.base);
       else if (img.complete && img.naturalWidth === 0) applyFallback();
     });
     function applyModePhotos() {
@@ -2260,7 +2264,11 @@
     }));
     function setCuts() {
       if (!isPalembang()) return;
-      cutImgs.forEach(img => { delete img.dataset.dummy; img.src = img.dataset.cut; });
+      cutImgs.forEach(img => {
+        delete img.dataset.dummy;
+        if (USE_DUMMY_PHOTOS) { img.dataset.dummy = "1"; img.src = cutDummy(img.dataset.cutKind, Boolean(img.closest(".pl-card, .hero-pl"))); }
+        else img.src = img.dataset.cut;
+      });
     }
     setCuts();
 
