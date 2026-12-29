@@ -1340,6 +1340,58 @@
     html[data-mode="palembang"] .opening__button { background: var(--pl-card); color: var(--pl-ink); border-color: var(--pl-card); font-weight: 600; }
     html[data-mode="palembang"] .opening__button:hover { background: transparent; color: var(--pl-card); }
 
+    /* cover palembang */
+    .plc { display: none; }
+    html[data-mode="palembang"] .plc { display: block; position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: #1f0206; }
+    .plc img { position: absolute; display: none; max-width: none; }
+    .plc__rows, .plc__names, .plc__dates { display: none; }
+    .plc__year { position: absolute; z-index: 5; top: 36px; right: 64px; color: #e7c98a; opacity: 0; animation: plc-fade .6s var(--ease) .5s both; }
+    html[data-mode="palembang"] .opening__curtain { display: none; }
+    html[data-mode="palembang"] :is(.opening__frame, .opening__halo, .opening__monogram, .opening__counter) { display: none; }
+    html[data-mode="palembang"] .opening__names { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    html[data-mode="palembang"] .opening__inner { position: absolute; inset: 0; width: auto; }
+    html[data-mode="palembang"] .opening .opening__kicker { position: absolute; top: 36px; left: 64px; margin: 0; text-align: left; color: #e7c98a; font-family: var(--sans); text-transform: uppercase; letter-spacing: .25em; font-weight: bold; font-size: 1rem; line-height: 1.2; }
+    html[data-mode="palembang"] .opening__guest { position: absolute; left: 64px; bottom: 44px; margin: 0; text-align: left; font-size: 1.08rem; letter-spacing: .01em; line-height: 1.5; color: rgba(247, 239, 233, .78); }
+    html[data-mode="palembang"] .opening__guest strong { display: block; color: #fff; font-weight: 500; }
+    html[data-mode="palembang"] .opening__button { position: absolute; right: 64px; bottom: 40px; margin: 0; white-space: nowrap; background: #e7c98a; border-color: #e7c98a; color: #2a0308; }
+    html[data-mode="palembang"] .opening__button:hover { background: transparent; color: #e7c98a; }
+    html[data-mode="palembang"] .opening__credit { left: 50%; right: auto; bottom: 48px; translate: -50% 0; opacity: .6; }
+
+    @keyframes plc-zoom { from { opacity: 0; transform: scale(1.18); } 30% { opacity: 1; } to { opacity: 1; transform: scale(1); } }
+    @keyframes plc-in { from { opacity: 0; transform: scale(1.4); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
+    @keyframes plc-fade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+    @media (min-width: 900px) and (orientation: landscape) {
+      .plc .plc__photo { display: block; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; filter: brightness(.72); transform-origin: 50% 45%; animation: plc-zoom 2.4s cubic-bezier(.22, .61, .2, 1) both; }
+      .plc::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(26, 2, 5, .7), transparent 24%, transparent 58%, rgba(26, 2, 5, .92)); }
+      .plc__rows { display: block; position: absolute; z-index: 2; left: 0; right: 0; top: 47.8svh; --fs: min(8.2vw, 13.1svh); }
+      .plc__row { display: flex; justify-content: center; font-family: "Anton", sans-serif; font-size: var(--fs); line-height: .98; text-transform: uppercase; white-space: nowrap; color: #f7efe9; animation: plc-in 1s var(--ease) both; }
+      .plc__row span { flex: none; margin: 0 .29em; }
+      .plc__row .is-line { color: transparent; -webkit-text-stroke: 1.4px rgba(247, 239, 233, .55); }
+      .plc__row.is-date { color: #e7c98a; }
+      .plc__row:nth-child(1) { animation-delay: .45s; }
+      .plc__row:nth-child(2) { animation-delay: .65s; }
+      .plc__row:nth-child(3) { animation-delay: .85s; }
+    }
+    @media (max-width: 899px), (orientation: portrait) {
+      html[data-mode="palembang"] .plc { background: radial-gradient(120% 70% at 50% 35%, #6a0b19, #1f0206); }
+      .plc__names { display: block; position: absolute; z-index: 1; left: 0; right: 0; top: 11.4svh; text-align: center; font-family: "Anton", sans-serif; font-size: min(33.8vw, 15.6svh); line-height: .86; text-transform: uppercase; color: #f7efe9; }
+      .plc__names span { display: block; animation: plc-in 1s var(--ease) .35s both; }
+      .plc__names .is-line { color: transparent; -webkit-text-stroke: 1.5px #e7c98a; animation-delay: .55s; }
+      .plc .plc__cut { display: block; z-index: 2; left: 50%; top: 33svh; height: 67svh; width: auto; translate: -50% 0; filter: drop-shadow(0 20px 30px rgba(0, 0, 0, .5)); transform-origin: 50% 30%; animation: plc-zoom 2.2s cubic-bezier(.22, .61, .2, 1) both; }
+      .plc::after { content: ""; position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 40svh; background: linear-gradient(transparent, #1f0206 70%); }
+      .plc__dates { display: block; position: absolute; z-index: 4; left: 0; right: 0; bottom: max(22svh, 172px); text-align: center; font-family: "Anton", sans-serif; font-size: min(6.7vw, 30px); line-height: 1; letter-spacing: .06em; color: #e7c98a; animation: plc-fade .7s var(--ease) .9s both; }
+      .plc__year { top: 26px; right: 22px; font-size: .62rem; }
+      html[data-mode="palembang"] .opening .opening__kicker { top: 26px; left: 22px; font-size: .62rem; }
+      html[data-mode="palembang"] .opening__long { display: none; }
+      html[data-mode="palembang"] .opening__guest { left: 22px; right: 22px; bottom: 104px; text-align: center; }
+      html[data-mode="palembang"] .opening__button { right: auto; left: 50%; bottom: 42px; translate: -50% 0; }
+      html[data-mode="palembang"] .opening__credit { bottom: 14px; font-size: .55rem; opacity: .55; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .plc *, .plc__year { animation: none !important; opacity: 1; }
+    }
+
     html[data-mode="palembang"] .site-nav { background: linear-gradient(180deg, #5c0a17, #330409); }
     html[data-mode="palembang"] .site-nav a { font-size: clamp(2.4rem, min(8.6vh, 11vw), 5.4rem); line-height: 1.08; }
     html[data-mode="palembang"] .site-nav a.active { font-style: normal; }
@@ -1360,19 +1412,20 @@
     .hero-pl__meta { position: absolute; z-index: 3; left: var(--x); top: clamp(26px, 4vh, 40px); font-size: .86rem; font-weight: 500; }
     .hero-pl__meta i { margin: 0 .6em; font-style: normal; opacity: .6; }
     .hero-pl__head {
-      position: absolute; z-index: 3; left: calc(var(--x) - .1em); top: clamp(92px, 12.5vh, 130px); margin: 0;
-      font-family: var(--script); font-weight: 400; font-size: clamp(3rem, 5vw, 5.6rem); line-height: 1; letter-spacing: 0; text-transform: none;
-      color: var(--pl-ink); transform: rotate(-6deg); transform-origin: left bottom;
+      position: absolute; z-index: 3; left: var(--x); top: clamp(108px, 15svh, 150px); margin: 0;
+      display: flex; align-items: center; gap: 14px;
+      font-family: var(--sans); font-weight: 600; font-size: .74rem; line-height: 1; letter-spacing: .32em; text-transform: uppercase; color: var(--pl-ink);
     }
+    .hero-pl__head::after { content: ""; width: 56px; height: 1px; background: currentColor; opacity: .5; }
     .hero-pl__name {
-      position: absolute; z-index: 1; left: calc(var(--x) - .06em); top: clamp(190px, 27vh, 270px);
-      font-family: var(--sans); font-weight: 700; font-size: clamp(4.4rem, 10.6vw, 13rem); line-height: 1; letter-spacing: -.02em; word-spacing: .05em;
-      color: #9c1628; white-space: nowrap;
+      position: absolute; z-index: 1; left: calc(var(--x) - .03em); top: clamp(140px, 20svh, 200px);
+      font-family: "Anton", sans-serif; font-weight: 400; font-size: clamp(5rem, min(12.5vw, 21svh), 15rem); line-height: .86; letter-spacing: .005em;
+      text-transform: uppercase; color: #7a0f1e; white-space: nowrap;
     }
-    .hero-pl__name span { display: inline-block; }
-    .hero-pl__name em { font-style: normal; font-weight: 500; }
+    .hero-pl__name span { display: block; }
+    .hero-pl__name em { font-style: normal; color: transparent; -webkit-text-stroke: .016em #7a0f1e; margin-right: .08em; }
     html[data-mode="palembang"] .hero__cut {
-      display: block; position: absolute; z-index: 2; right: 9vw; left: auto; bottom: 0; width: auto; height: min(94svh, 1000px); max-width: 62vw;
+      display: block; position: absolute; z-index: 2; right: 7vw; left: auto; bottom: 0; width: auto; height: min(86svh, 940px); max-width: 46vw;
       object-fit: contain; object-position: bottom right; transform: none;
       filter: drop-shadow(0 30px 50px rgba(60, 0, 12, .18));
     }
@@ -1427,7 +1480,7 @@
     }
     @media (prefers-reduced-motion: reduce) { body.is-entered .hf { animation: none; } }
     .hero-pl__flower { position: absolute; z-index: 1; max-width: none; height: auto; pointer-events: none; user-select: none; }
-    .hero-pl__flower--tr { right: -5vw; top: -6vw; width: min(36vw, 580px); transform-origin: 100% 0; }
+    .hero-pl__flower--tr { right: -7vw; top: -9vw; width: min(28vw, 460px); transform-origin: 100% 0; }
     .hero-pl__flower--bl { left: -5vw; bottom: -6vw; width: min(21vw, 340px); transform-origin: 0 100%; }
     html[data-mode="palembang"] .hero-pl__flower { opacity: 0; scale: .9; }
     html[data-mode="palembang"] body.is-entered .hero-pl__flower { opacity: 1; scale: 1; transition: opacity 1.2s ease .2s, scale 1.8s var(--ease) .2s; }
@@ -1457,12 +1510,13 @@
       .hero-pl { --x: 22px; }
       .hero-pl__line, .hero-pl__rail { display: none; }
       .hero-pl__meta { top: 84px; font-size: .74rem; }
-      .hero-pl__head { top: 122px; font-size: 3rem; }
-      .hero-pl__name { top: 205px; font-size: 24vw; line-height: .95; }
+      .hero-pl__head { top: 118px; font-size: .64rem; }
+      .hero-pl__name { top: 142px; font-size: min(27vw, 21svh); }
       .hero-pl__name span { display: block; }
       .hero-pl__flower--tr { right: -15vw; top: -11vw; width: min(60vw, 330px); }
       .hero-pl__flower--bl { left: -20vw; bottom: -6vw; width: min(66vw, 330px); }
-      html[data-mode="palembang"] .hero__cut { right: -4vw; height: 70svh; max-width: 104vw; }
+      html[data-mode="palembang"] .hero__cut { left: 0; right: 0; margin-inline: auto; width: 100vw; max-width: 560px; height: auto; max-height: 70svh; }
+      .hero-pl__flower--bl { display: none; }
       .hero-pl__foot { top: auto; bottom: 26px; max-width: 46vw; }
       .hero-pl__foot p { display: none; }
       .hero-pl__foot a { padding: 10px 16px; border-radius: 999px; background: var(--pl-card); box-shadow: 0 10px 24px rgba(60, 0, 12, .18); }
@@ -1726,6 +1780,18 @@
     <div class="opening__panel" aria-hidden="true"></div>
     <div class="opening__stack" aria-hidden="true"><span class="is-light">Friska</span><span><em>&amp;</em> Yuda</span></div>
     <div class="opening__stage" aria-hidden="true"><div class="opening__letters"><span>Friska</span><span>&amp; Yuda</span></div></div>
+    <div class="plc" aria-hidden="true">
+      <img class="plc__photo" data-src="img/palembang/cover.jpg" alt="" decoding="async">
+      <div class="plc__rows">
+        <div class="plc__row"><span class="is-line">Friska</span><span>Friska</span><span class="is-line">Friska</span></div>
+        <div class="plc__row is-date"><span>09.04.2027</span><span>11.04.2027</span></div>
+        <div class="plc__row"><span class="is-line">Yuda</span><span>Yuda</span><span class="is-line">Yuda</span></div>
+      </div>
+      <div class="plc__names"><span>Friska</span><span class="is-line">Yuda</span></div>
+      <img class="plc__cut" data-src="img/palembang/cover-cut.webp" alt="" decoding="async">
+      <span class="plc__dates">09.04.2027 · 11.04.2027</span>
+      <span class="plc__year eyebrow">MMXXVII</span>
+    </div>
     <span class="opening__when eyebrow" data-date="dots-pair">09 &amp; 11 · 04 · 2027</span>
     <div class="opening__frame" aria-hidden="true"></div>
     <div class="opening__halo" aria-hidden="true"></div>
@@ -1791,7 +1857,7 @@
         <p class="hero-pl__meta">Muaro Jambi<i>|</i><span data-date="dots-pair">09 &amp; 11 · 04 · 2027</span></p>
         <h2 class="hero-pl__head">The Wedding of</h2>
         <div class="hero-pl__name" aria-hidden="true"><span>friska <em>&amp;</em></span> <span>yuda</span></div>
-        <img class="hero__cut" id="heroCut" data-cut="img/palembang/hero-cut.png" data-cut-kind="couple" alt="Friska dan Yuda" decoding="async">
+        <img class="hero__cut" id="heroCut" data-cut="img/palembang/hero-cut.webp" data-cut-kind="couple" alt="Friska dan Yuda" decoding="async">
         <div class="hero-pl__foot">
           <p>Dengan penuh syukur, kami mengundang Anda untuk hadir dan memberi doa restu di hari bahagia kami.</p>
           <a class="interactive" href="#event">Lihat acara →</a>
@@ -2386,10 +2452,11 @@
       const opening = $("#opening");
       const loaded = img => !img ? Promise.resolve() : img.decode ? img.decode().catch(() => {}) :
         new Promise(done => (img.complete ? done() : img.addEventListener("load", done, { once: true })));
+      if (isPalembang()) $$(".plc img", opening).forEach(img => { img.src = img.dataset.src; });
       const ready = Promise.all([
         document.fonts ? document.fonts.load('1em "Anton"').then(() => document.fonts.ready) : null,
-        loaded($(".opening__photo img", opening)),
-        loaded($(".opening__tulip", opening))
+        ...(isPalembang() ? $$(".plc img", opening).map(loaded)
+          : [loaded($(".opening__photo img", opening)), loaded($(".opening__tulip", opening))])
       ]);
       Promise.race([ready, new Promise(done => setTimeout(done, 2500))]).then(() => opening.classList.add("is-ready"));
     }
@@ -2424,6 +2491,14 @@
       out(".opening__panel", [{ transform: "none" }, { transform: "translateY(100%)" }], 900, 100);
       out(".opening__stack", [{ opacity: 1 }, { opacity: 0 }], 450);
       out(".opening__when", [{ opacity: 1 }, { opacity: 0 }], 380);
+      const zoom = [{ transform: "scale(1)", opacity: 1 }, { transform: "scale(6)", opacity: 0 }];
+      const away = [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(1.08)" }];
+      out(".plc__rows", zoom, 1150);
+      out(".plc__names", zoom, 1150);
+      out(".plc__photo", away, 1000, 150);
+      out(".plc__cut", away, 1000, 150);
+      [".plc__dates", ".plc__year"].forEach(q => fade(opening.querySelector(q), 380));
+      fade(opening.querySelector(".plc"), 900, 300);
       setTimeout(() => document.body.classList.add("is-entered"), 380);
       setTimeout(finish, 1300);
     });
