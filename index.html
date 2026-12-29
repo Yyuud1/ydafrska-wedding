@@ -18,6 +18,7 @@
   <meta name="theme-color" content="#0a0a0a">
   <meta name="description" content="Dengan penuh syukur, kami mengundang Anda untuk hadir di hari pernikahan Friska &amp; Yuda.">
   <title>ydafrska-wedding</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Cpath fill='%23fafafa' transform='translate(10.52 45.36) scale(0.01523)' d='M78 0V-1760H782V-1417H432V-1137H764V-798H432V0Z M1183 21Q1019 21 925.5 -106.0Q832 -233 832 -456Q832 -615 860.5 -720.0Q889 -825 940.0 -895.0Q991 -965 1057 -1017L1049 -1037Q1007 -1141 975.5 -1235.5Q944 -1330 944 -1430Q944 -1531 987.0 -1609.0Q1030 -1687 1106.5 -1731.5Q1183 -1776 1282 -1776Q1380 -1776 1460.5 -1733.5Q1541 -1691 1589.0 -1606.0Q1637 -1521 1637 -1391Q1637 -1250 1584.5 -1155.0Q1532 -1060 1427 -972L1523 -730Q1582 -879 1693 -961L1832 -744Q1716 -651 1638 -441L1814 0H1474L1435 -95Q1396 -47 1330.5 -13.0Q1265 21 1183 21ZM1258 -1461Q1258 -1435 1271.0 -1384.5Q1284 -1334 1332 -1210Q1351 -1230 1366.0 -1273.0Q1381 -1316 1381 -1391Q1381 -1468 1362.5 -1499.0Q1344 -1530 1314 -1530Q1285 -1530 1271.5 -1508.5Q1258 -1487 1258 -1461ZM1138 -413Q1138 -235 1239 -235Q1280 -235 1305.0 -265.5Q1330 -296 1339 -329L1171 -738Q1138 -668 1138 -493Z M2133 0V-579L1852 -1760H2201L2299 -1164L2397 -1760H2745L2465 -579V0Z'/%3E%3C/svg%3E">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Undangan Pernikahan Friska &amp; Yuda">
@@ -29,6 +30,7 @@
   <meta property="og:image:height" content="630">
 
   <link rel="preload" as="image" href="img/cover.jpg">
+  <link rel="preload" as="image" href="img/decor/tulip.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@300;400;500;600;700&family=Italiana&family=Mr+Dafoe&display=swap" rel="stylesheet">
@@ -265,69 +267,83 @@
     @keyframes opening-name-in { to { opacity: 1; transform: translateY(0); } }
     @keyframes opening-button-in { to { opacity: 1; pointer-events: auto; transform: translateY(0); } }
 
-    /* cover foto (formal) */
-    .opening__photo { position: absolute; inset: 0; z-index: -2; overflow: hidden; background: #0c0b0a; }
-    .opening__photo img { position: absolute; display: block; max-width: none; }
-    .opening__blur { display: none; inset: -6%; width: 112%; height: 112%; object-fit: cover; filter: brightness(.42) saturate(.75); }
-    .opening__img {
-      inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%;
-      filter: contrast(1.06) saturate(.86) brightness(.95);
-      transform-origin: 50% 42%; animation: cover-drift 10s cubic-bezier(.22, .61, .2, 1) both;
+    /* cover formal: hp = foto + panel, desktop = foto di dalam huruf */
+    .opening__photo, .opening__panel, .opening__stack, .opening__stage, .opening__tulip, .opening__when { display: none; }
+    .opening__photo { position: absolute; z-index: -2; overflow: hidden; background: #2b2926; }
+    .opening__photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; filter: contrast(1.04) saturate(.9); transform-origin: 50% 40%; animation: cover-drift 10s cubic-bezier(.22, .61, .2, 1) both; }
+    .opening__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, .32), transparent 22%, transparent 60%, rgba(0, 0, 0, .45) 94%); }
+    @keyframes cover-drift { from { transform: scale(1.12); } to { transform: scale(1); } }
+    .opening__tulip {
+      position: absolute; max-width: none; height: auto; pointer-events: none; user-select: none;
+      filter: saturate(.32) sepia(.18) brightness(1.03) contrast(.95) drop-shadow(0 18px 28px rgba(0, 0, 0, .16));
+      transform-origin: 50% 100%; animation: tulip-in 1.4s var(--ease) .5s both, tulip-sway 7s ease-in-out 2s infinite alternate;
     }
-    .opening__photo::after {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background:
-        linear-gradient(180deg, rgba(8, 7, 6, .7) 0%, rgba(8, 7, 6, .22) 26%, rgba(8, 7, 6, 0) 44%, rgba(8, 7, 6, .3) 62%, rgba(8, 7, 6, .9) 100%),
-        radial-gradient(130% 95% at 50% 45%, transparent 55%, rgba(0, 0, 0, .5) 100%);
-    }
-    @keyframes cover-drift { from { transform: scale(1.14); } to { transform: scale(1); } }
+    @keyframes tulip-in { from { opacity: 0; translate: 0 40px; } to { opacity: 1; translate: 0 0; } }
+    @keyframes tulip-sway { from { rotate: -2deg; } to { rotate: 2.5deg; } }
+    .opening__when { position: absolute; z-index: 3; top: 30px; right: 26px; opacity: 0; animation: opening-fade-up .6s var(--ease) .5s forwards; }
 
-    html:not([data-mode="palembang"]) .opening { color: #fff; }
-    html:not([data-mode="palembang"]) .opening__halo { display: none; }
-    html:not([data-mode="palembang"]) .opening__frame { border-color: rgba(255, 255, 255, .2); }
-    html:not([data-mode="palembang"]) .opening__frame::before,
-    html:not([data-mode="palembang"]) .opening__frame::after { border-color: rgba(255, 255, 255, .55); }
-    html:not([data-mode="palembang"]) .opening__inner { text-shadow: 0 2px 30px rgba(0, 0, 0, .35); }
-    html:not([data-mode="palembang"]) .opening__monogram { border-color: rgba(255, 255, 255, .5); }
-    html:not([data-mode="palembang"]) .opening__guest { color: rgba(255, 255, 255, .78); }
-    html:not([data-mode="palembang"]) .opening__guest strong { color: #fff; }
-    html:not([data-mode="palembang"]) .opening__credit { color: #fff; }
-    html:not([data-mode="palembang"]) .opening__button {
-      border-color: rgba(255, 255, 255, .7); background: rgba(255, 255, 255, .08);
-      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); text-shadow: none;
-    }
-    html:not([data-mode="palembang"]) .opening__button:hover { background: #fff; color: var(--ink); }
-    html[data-mode="palembang"] .opening__photo { display: none; }
-
-    @media (min-width: 900px) and (orientation: landscape) {
-      .opening { --cover-w: min(66.6svh, 50vw); }
-      .opening__blur { display: block; }
-      .opening__img {
-        left: auto; right: 0; width: var(--cover-w);
-        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 26%);
-        mask-image: linear-gradient(90deg, transparent 0, #000 26%);
-      }
-      .opening__photo::after {
-        background:
-          linear-gradient(90deg, rgba(8, 7, 6, .55) 0%, rgba(8, 7, 6, .25) 50%, rgba(8, 7, 6, 0) 75%),
-          linear-gradient(180deg, rgba(8, 7, 6, .35) 0%, rgba(8, 7, 6, 0) 30%, rgba(8, 7, 6, 0) 65%, rgba(8, 7, 6, .7) 100%);
-      }
-      html:not([data-mode="palembang"]) .opening__inner { justify-self: start; width: calc(100vw - var(--cover-w)); padding: 0 4vw; }
-      html:not([data-mode="palembang"]) .opening__names { font-size: clamp(4.6rem, 8.6vw, 9.5rem); }
-    }
+    html:not([data-mode="palembang"]) .opening { background: #f2f0ec; }
+    html:not([data-mode="palembang"]) .opening__curtain { background: #f2f0ec; }
+    html:not([data-mode="palembang"]) :is(.opening__frame, .opening__halo, .opening__monogram, .opening__counter) { display: none; }
+    html:not([data-mode="palembang"]) .opening__names { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    html:not([data-mode="palembang"]) .opening__when { display: block; }
+    html:not([data-mode="palembang"]) .opening__inner { position: absolute; inset: 0; width: auto; }
+    html:not([data-mode="palembang"]) .opening__kicker { position: absolute; top: 30px; left: 26px; margin: 0; text-align: left; }
+    html:not([data-mode="palembang"]) .opening__guest { position: absolute; margin: 0; font-size: 1.08rem; letter-spacing: .01em; line-height: 1.5; color: rgba(10, 10, 10, .72); }
+    html:not([data-mode="palembang"]) .opening__guest strong { color: var(--ink); font-weight: 500; }
+    html:not([data-mode="palembang"]) .opening__button { position: absolute; margin: 0; white-space: nowrap; }
 
     @media (max-width: 899px), (orientation: portrait) {
-      html:not([data-mode="palembang"]) .opening__inner {
-        align-self: stretch; display: flex; flex-direction: column; align-items: center;
-        min-height: 100svh; padding: 12svh 0 12svh;
+      .opening { --pt: min(67svh, calc(100svh - 300px)); --fs: min(28.7vw, 150px); }
+      html:not([data-mode="palembang"]) .opening__photo { display: block; left: 0; right: 0; top: 0; height: calc(var(--pt) + 34px); }
+      html:not([data-mode="palembang"]) .opening__tulip { display: block; z-index: -1; left: -7vw; top: calc(var(--pt) - .84 * var(--fs) - 19vw); width: min(38vw, 190px); rotate: 9deg; }
+      html:not([data-mode="palembang"]) .opening__panel {
+        display: block; position: absolute; z-index: 0; left: 0; right: 0; top: var(--pt); bottom: 0;
+        background: #f2f0ec; border-radius: 28px 28px 0 0; box-shadow: 0 -10px 30px rgba(0, 0, 0, .08);
+        animation: panel-up 1s var(--ease) .15s both;
       }
-      html:not([data-mode="palembang"]) .opening__monogram { display: none; }
-      html:not([data-mode="palembang"]) .opening__kicker { order: 1; }
-      html:not([data-mode="palembang"]) .opening__names { order: 2; margin-top: 14px; font-size: clamp(3.8rem, 19vw, 8rem); }
-      html:not([data-mode="palembang"]) .opening__guest { order: 3; margin: auto 0 18px; }
-      html:not([data-mode="palembang"]) .opening__button { order: 4; margin-top: 0; }
+      @keyframes panel-up { from { translate: 0 40px; } to { translate: 0 0; } }
+      html:not([data-mode="palembang"]) .opening__stack {
+        display: block; position: absolute; z-index: 1; left: 0; right: 0; top: calc(var(--pt) - .84 * var(--fs) + 2px);
+        font-family: "Anton", sans-serif; font-size: var(--fs); line-height: .84; text-transform: uppercase; text-align: center;
+        opacity: 0; animation: opening-fade-up .9s var(--ease) .35s forwards;
+      }
+      html:not([data-mode="palembang"]) .opening__stack span { display: block; }
+      html:not([data-mode="palembang"]) .opening__stack .is-light { color: #fff; text-shadow: 0 6px 30px rgba(0, 0, 0, .25); }
+      html:not([data-mode="palembang"]) .opening__stack em { font-family: var(--serif); font-style: italic; text-transform: none; font-size: .57em; vertical-align: .22em; margin-right: .06em; }
+      html:not([data-mode="palembang"]) :is(.opening__kicker, .opening__when) { color: #fff; font-size: .62rem; top: 26px; }
+      html:not([data-mode="palembang"]) .opening__when { right: 22px; }
+      html:not([data-mode="palembang"]) .opening__kicker { left: 22px; }
+      html:not([data-mode="palembang"]) .opening__long { display: none; }
+      html:not([data-mode="palembang"]) .opening__guest { left: 22px; right: 22px; bottom: 104px; text-align: center; }
+      html:not([data-mode="palembang"]) .opening__guest strong { display: block; }
+      html:not([data-mode="palembang"]) .opening__button { left: 50%; bottom: 42px; translate: -50% 0; }
+      html:not([data-mode="palembang"]) .opening__credit { left: 0; right: 0; bottom: 14px; justify-content: center; font-size: .55rem; opacity: .55; }
     }
-    @media (prefers-reduced-motion: reduce) { .opening__img { animation: none; } }
+
+    @media (min-width: 900px) and (orientation: landscape) {
+      .opening { --fs: min(25.8vw, 41.3svh); --top: clamp(62px, 8.7svh, 96px); }
+      html:not([data-mode="palembang"]) .opening__stage { display: block; position: absolute; z-index: 0; left: 0; right: 0; top: var(--top); margin-inline: auto; width: fit-content; }
+      html:not([data-mode="palembang"]) .opening__letters {
+        font-family: "Anton", sans-serif; font-size: var(--fs); line-height: .86; text-transform: uppercase; text-align: center; white-space: nowrap;
+        background: url("img/cover.jpg") 50% 40% / 181% auto no-repeat;
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        transform-origin: 50% 58%; animation: letters-in 1.4s var(--ease) .1s both;
+      }
+      html:not([data-mode="palembang"]) .opening__letters span { display: block; }
+      @keyframes letters-in { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: scale(1); } }
+      html:not([data-mode="palembang"]) .opening__tulip { display: block; z-index: 1; left: calc(50vw - 1.4 * var(--fs)); top: calc(var(--top) + .435 * var(--fs)); width: calc(.887 * var(--fs)); rotate: 4deg; }
+      html:not([data-mode="palembang"]) .opening__tulip { -webkit-mask-image: linear-gradient(180deg, #000 62%, rgba(0, 0, 0, .55) 80%, transparent 97%); mask-image: linear-gradient(180deg, #000 62%, rgba(0, 0, 0, .55) 80%, transparent 97%); }
+      html:not([data-mode="palembang"]) .opening__kicker { top: 36px; left: 64px; }
+      html:not([data-mode="palembang"]) .opening__when { top: 36px; right: 64px; }
+      html:not([data-mode="palembang"]) .opening__guest { left: 64px; bottom: 44px; text-align: left; font-size: 1.15rem; }
+      html:not([data-mode="palembang"]) .opening__button { right: 64px; bottom: 36px; }
+      html:not([data-mode="palembang"]) .opening__credit { left: 50%; right: auto; bottom: 48px; translate: -50% 0; opacity: .6; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .opening__photo img, .opening__tulip, .opening__letters, .opening__panel { animation: none !important; }
+      .opening__stack, .opening__when { opacity: 1; animation: none; }
+    }
 
     /* Header */
     .site-header {
@@ -1702,16 +1718,18 @@
   <section class="opening" id="opening" aria-label="Pembuka undangan">
     <div class="opening__curtain opening__curtain--left" aria-hidden="true"></div>
     <div class="opening__curtain opening__curtain--right" aria-hidden="true"></div>
-    <div class="opening__photo" aria-hidden="true">
-      <img class="opening__blur" src="img/cover-blur.jpg" alt="" decoding="async">
-      <img class="opening__img" src="img/cover.jpg" alt="" fetchpriority="high" decoding="async">
-    </div>
+    <div class="opening__photo" aria-hidden="true"><img src="img/cover.jpg" alt="" fetchpriority="high" decoding="async"></div>
+    <img class="opening__tulip" src="img/decor/tulip.webp" alt="" aria-hidden="true" decoding="async">
+    <div class="opening__panel" aria-hidden="true"></div>
+    <div class="opening__stack" aria-hidden="true"><span class="is-light">Friska</span><span><em>&amp;</em> Yuda</span></div>
+    <div class="opening__stage" aria-hidden="true"><div class="opening__letters"><span>Friska</span><span>&amp; Yuda</span></div></div>
+    <span class="opening__when eyebrow" data-date="dots-pair">09 &amp; 11 · 04 · 2027</span>
     <div class="opening__frame" aria-hidden="true"></div>
     <div class="opening__halo" aria-hidden="true"></div>
     <span class="opening__counter eyebrow">INVITATION</span>
     <div class="opening__inner">
       <span class="opening__monogram" aria-hidden="true">F&amp;Y</span>
-      <p class="opening__kicker eyebrow">The wedding celebration of</p>
+      <p class="opening__kicker eyebrow">The wedding <span class="opening__long">celebration </span>of</p>
       <p class="opening__guest">Kepada Yth. <strong id="guestName">Tamu Undangan</strong></p>
       <h1 class="opening__names"><span>Friska</span><span>&amp; Yuda</span></h1>
       <button class="opening__button interactive" id="openInvitation" type="button">Buka Undangan <span aria-hidden="true">↗</span></button>
@@ -2380,9 +2398,16 @@
       [".opening__counter", ".opening__credit", ".opening__frame"].forEach(q => fade(opening.querySelector(q), 380));
       fade(opening.querySelector(".opening__halo"), 600);
       opening.querySelectorAll(".opening__curtain").forEach(c => fade(c, 900, 300));
-      const photo = opening.querySelector(".opening__photo");
-      if (photo) photo.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(1.08)" }],
-        { duration: 1100, delay: 120, easing: "cubic-bezier(.4, 0, .2, 1)", fill: "forwards" });
+      const out = (q, frames, duration, delay = 0) => {
+        const el = opening.querySelector(q);
+        if (el && el.offsetParent) el.animate(frames, { duration, delay, easing: "cubic-bezier(.7, 0, .3, 1)", fill: "forwards" });
+      };
+      out(".opening__letters", [{ transform: "scale(1)", opacity: 1 }, { transform: "scale(6)", opacity: 0 }], 1150);
+      out(".opening__tulip", [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translate(-60px, 80px) rotate(-8deg)" }], 800);
+      out(".opening__photo", [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(1.08)" }], 1000, 150);
+      out(".opening__panel", [{ transform: "none" }, { transform: "translateY(100%)" }], 900, 100);
+      out(".opening__stack", [{ opacity: 1 }, { opacity: 0 }], 450);
+      out(".opening__when", [{ opacity: 1 }, { opacity: 0 }], 380);
       setTimeout(() => document.body.classList.add("is-entered"), 380);
       setTimeout(finish, 1300);
     });
