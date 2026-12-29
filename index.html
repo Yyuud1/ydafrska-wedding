@@ -2824,12 +2824,12 @@
     function layout() {
       vw = root.clientWidth; vh = root.clientHeight;
       if (vw < 700) {
-        layoutLayer(front, 2, 6, vw * .44, vw * .62, 1.5, 2.3);
-        layoutLayer(back, 3, 5, vw * .44, vw * .62, 1.6, 2.1);
+        layoutLayer(front, 2, 6, vw * .95, vw * 1.25, 1.9, 3.6);
+        layoutLayer(back, 3, 5, vw * .6, vw * .85, 1.9, 2.8);
       } else {
         const base = Math.min(vw, vh * 1.9);
-        layoutLayer(front, 4, 3, base * .19, base * .29, 1.5, 1.9);
-        layoutLayer(back, 5, 3, base * .2, base * .32, 1.5, 1.7);
+        layoutLayer(front, 4, 3, base * .27, base * .4, 1.85, 2.5);
+        layoutLayer(back, 5, 3, base * .24, base * .36, 1.7, 2.1);
       }
     }
 
