@@ -370,6 +370,9 @@
 
     /* Index menu */
     html { scrollbar-gutter: stable; }
+    html:has(.opening:not(.is-open)) { scrollbar-gutter: auto; }
+    html:has(.opening:not(.is-done)) { background: #f2f0ec; }
+    html[data-mode="palembang"]:has(.opening:not(.is-done)) { background: #1f0206; }
     body.menu-open { overflow: hidden; }
     .index-button, .music-button, .mode-button {
       position: fixed; z-index: 950; top: 13px;
